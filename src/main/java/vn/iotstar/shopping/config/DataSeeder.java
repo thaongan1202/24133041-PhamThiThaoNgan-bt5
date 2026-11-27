@@ -46,5 +46,23 @@ public class DataSeeder implements CommandLineRunner {
                 categoryRepository.save(c);
             }
         }
+        
+        if (userRepository.count() < 5) {
+            for (int i = 1; i <= 10; i++) {
+                String username = String.format("user%02d", i);
+                if (userRepository.existsByUsername(username)) {
+                    continue;
+                }
+                User u = new User();
+                u.setUsername(username);
+                u.setPassword(passwordEncoder.encode("123456"));
+                u.setFullname("Người dùng " + i);
+                u.setEmail(username + "@gmail.com");
+                u.setPhone(String.format("09000000%02d", i));
+                u.setRole("USER");
+                u.setActive(true);
+                userRepository.save(u);
+            }
+        }
     }
 }
