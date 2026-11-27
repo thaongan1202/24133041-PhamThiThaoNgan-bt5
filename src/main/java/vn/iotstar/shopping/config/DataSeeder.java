@@ -4,16 +4,21 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import vn.iotstar.shopping.entity.Category;
 import vn.iotstar.shopping.entity.User;
+import vn.iotstar.shopping.repository.CategoryRepository;
 import vn.iotstar.shopping.repository.UserRepository;
 
 @Component
 public class DataSeeder implements CommandLineRunner {
     private final UserRepository userRepository;
+    private final CategoryRepository categoryRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public DataSeeder(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public DataSeeder(UserRepository userRepository, CategoryRepository categoryRepository,
+                      PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.categoryRepository = categoryRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -29,6 +34,17 @@ public class DataSeeder implements CommandLineRunner {
             admin.setRole("ADMIN");
             admin.setActive(true);
             userRepository.save(admin);
+        }
+
+        if (categoryRepository.count() == 0) {
+            String[] names = { "Điện thoại", "Laptop", "Máy tính bảng", "Phụ kiện",
+                               "Đồng hồ", "Tai nghe", "Máy ảnh", "Tivi" };
+            for (String n : names) {
+                Category c = new Category();
+                c.setName(n);
+                c.setStatus(1);
+                categoryRepository.save(c);
+            }
         }
     }
 }
