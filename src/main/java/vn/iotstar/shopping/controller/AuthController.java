@@ -79,7 +79,12 @@ public class AuthController {
             model.addAttribute("alert", "Sai tài khoản hoặc mật khẩu");
             return "auth/login";
         }
-        session.setAttribute("account", user.get());
+       
+        User account = user.get();
+        session.setAttribute("account", account);
+        if ("ADMIN".equals(account.getRole())) {
+            return "redirect:/admin/categories";
+        }
         return "redirect:/";
     }
 

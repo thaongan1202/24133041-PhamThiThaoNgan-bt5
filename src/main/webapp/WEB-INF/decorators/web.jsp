@@ -25,11 +25,15 @@
               <c:out value="${sessionScope.account.fullname}"/>
             </a>
             <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="/logout">Đăng xuất</a></li>
-            </ul>
+  				<c:if test="${sessionScope.account.role == 'ADMIN'}">
+    				<li><a class="dropdown-item" href="/admin/categories">Trang quản trị</a></li>
+  				    <li><hr class="dropdown-divider"></li>
+  				</c:if>
+ 					 <li><a class="dropdown-item" href="/logout">Đăng xuất</a></li>
+			</ul>
           </li>
         </c:when>
-        <c:otherwise>
+        <c:otherwise
           <li class="nav-item"><a class="nav-link" href="/login">Đăng nhập</a></li>
           <li class="nav-item"><a class="nav-link" href="/register">Đăng ký</a></li>
         </c:otherwise>
